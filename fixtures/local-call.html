@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sample call · AlphaCode AI</title>
+  <script src="/fixture-call.js" defer></script>
+  <style>
+    :root {color-scheme:dark;font:16px/1.55 system-ui,sans-serif;color:#f3f5f7;background:#222831}
+    * {box-sizing:border-box} body {margin:0;min-height:100vh;display:grid;align-items:center}
+    main {width:min(860px,90vw);margin:140px auto 55px} h1 {margin:0;font-size:clamp(28px,4vw,42px);letter-spacing:-.045em;font-weight:600}
+    p {color:#c6ccd4;max-width:62ch;margin:.6em 0 1.3em}
+    .participants {display:flex;gap:12px} .seat {flex:1;min-height:140px;height:min(26vh,210px);border-radius:16px;background:#38424c;display:grid;place-items:center;position:relative}
+    .seat:nth-child(2) {background:#354145} .seat b {display:grid;place-items:center;width:62px;height:62px;border-radius:50%;background:#516371;font-size:23px;font-weight:500}
+    .seat:nth-child(2) b {background:#576a64} .seat span {position:absolute;bottom:10px;left:15px;font-size:14px}
+    #captions {min-height:88px;padding-block:12px} #captions strong {font-size:13px;color:#c5ccd3} #captions div div {font-size:16px}
+    button {padding:.65em 1.1em;border:0;border-radius:24px;font:600 15px system-ui;background:#eaf1fb;color:#1d2835;cursor:pointer}
+    a {color:#dce6ef;margin-left:16px;font-size:14px} button:focus-visible,a:focus-visible {outline:2px solid #96bcef;outline-offset:3px}
+  </style>
+</head>
+<body><main>
+  <h1>Purchase approvals</h1>
+  <p>Open Meet Bot from your browser toolbar and start transcription. Wait for Listening or Captions, then play the sample call.</p>
+  <div class="participants" aria-label="Simulated participants"><div class="seat"><b aria-hidden="true">A</b><span>AlphaCode AI</span></div><div class="seat"><b aria-hidden="true">P</b><span>Prospect</span></div></div>
+  <div id="captions" aria-live="polite"></div>
+  <audio id="audio" preload="metadata" src="/mock-call.wav"></audio>
+  <button id="play" type="button">Play sample call</button><a href="/#meetings">Meeting records</a>
+  <p id="feedback" role="status"></p>
+</main></body></html>

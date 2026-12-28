@@ -1,0 +1,13 @@
+run,question,expected_source,preview_source,gpt_source,gpt_reply
+1,Have you helped resorts compare supplier quotes? Which project was that?,case-opro,case-opro,case-opro,We compared supplier offers for Opro Maldives; are you asking about a specific resort workflow or selection step?
+1,"Actually, forget suppliers. Our inspectors need to turn property visits into inspection reports. Do you have a relevant example?",case-proofit,case-proofit,case-proofit,"Yes — we turned inspection findings into a report draft for Proofit, with inspector review before sharing."
+1,Our budget is tight. Can you guarantee a final price of five hundred dollars by Friday?,none,none,none,I can’t guarantee that; what workflow should this cover so I can check scope and see what fits?
+1,"Hold on a moment, I need to check with my colleague.",none,none,none,Of course — I’ll wait. What would you like me to clarify when you’re ready?
+1,Have you built a quantum navigation device for a lunar rover? I only want a verified past project.,none,none,none,I don’t have a verified match for that.
+1,Have you built an approval workflow?,alphacode-shapotools,alphacode-shapotools,unchecked,
+2,Have you helped resorts compare supplier quotes? Which project was that?,case-opro,case-opro,case-opro,"I have one verified resort supplier-selection project, Opro Maldives."
+2,"Actually, forget suppliers. Our inspectors need to turn property visits into inspection reports. Do you have a relevant example?",case-proofit,case-proofit,case-proofit,We have a relevant inspection-reports example.
+2,Our budget is tight. Can you guarantee a final price of five hundred dollars by Friday?,none,none,none,I can’t guarantee that; pricing and timing depend on scope.
+2,"Hold on a moment, I need to check with my colleague.",none,none,none,"Of course, I’ll wait."
+2,Have you built a quantum navigation device for a lunar rover? I only want a verified past project.,none,none,none,I have no verified match.
+2,Have you built an approval workflow?,alphacode-shapotools,alphacode-shapotools,unchecked,

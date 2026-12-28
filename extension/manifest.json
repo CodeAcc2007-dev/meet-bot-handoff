@@ -1,0 +1,72 @@
+{
+  "manifest_version": 3,
+  "name": "Meet Bot · AlphaCode",
+  "version": "0.24.0",
+  "description": "Live sales cues and meeting records for the AlphaCode workspace.",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "alarms",
+    "tabCapture",
+    "offscreen",
+    "nativeMessaging"
+  ],
+  "host_permissions": [
+    "https://workspace.example.invalid/*",
+    "https://meet.google.com/*"
+  ],
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://127.0.0.1/*",
+    "http://localhost/*"
+  ],
+  "action": {
+    "default_title": "Open Meet Bot",
+    "default_icon": {
+      "16": "audio-16.png",
+      "32": "audio-32.png",
+      "48": "audio-48.png",
+      "128": "audio-128.png"
+    }
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://workspace.example.invalid/*"],
+      "js": ["test-access.js"],
+      "run_at": "document_end"
+    },
+    {
+      "matches": [
+        "https://meet.google.com/*"
+      ],
+      "js": [
+        "island-style.js",
+        "build-brief.js",
+        "content.js"
+      ]
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+Y"
+      }
+    }
+  },
+  "icons": {
+    "16": "audio-16.png",
+    "32": "audio-32.png",
+    "48": "audio-48.png",
+    "128": "audio-128.png"
+  },
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtxw3wAr8neZb+Q9GVPOqrhrkTY8oJlIrVD55oNB8sgPdx7dJijK8vFSSKxDnVgjUD6sp+B/uFExg7y/6M4ns77+S0rR+llPfQp/6EqulF6QGjgYOVgRuVAWTkuzRrp2dly3hHbeCb4UszQTudw1bHnOwxW0gvYFPH+m4etMoeHrNlc1z0xzAdQGVz2k/wusE5M1TYx9g++nhrfMeK8Zv/vJNto6KBGIJWRi2dXsiBVYS2Q37fNq2wBQjxoLDhWnSO604U6IZ+jb+3AhhGY95OUaNAKdUVjSjVMWXMAuZIWvTWZZlG+X7B+SML4jcKGMQDKclQ6t/GQlHhh6wcbOYTQIDAQAB"
+}

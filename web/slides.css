@@ -1,0 +1,89 @@
+.audience {margin:0;background:#090e17;color:white;display:grid;place-items:center;min-height:100dvh;font:32px Arial,sans-serif}
+#screen {width:min(100vw,177.77778dvh);text-align:center}
+@font-face{font-family:"DM Sans";src:url("/fonts/dm-sans.woff2") format("woff2");font-weight:100 1000;font-display:swap}
+.slide-canvas {font-family:Arial,sans-serif;position:relative;aspect-ratio:16/9;container-type:inline-size;overflow:hidden;text-align:left}
+.slide-canvas :is(div,a) {position:absolute;line-height:1.12;white-space:pre-line;overflow-wrap:anywhere;text-wrap:balance}
+.slide-canvas .slide-title {font-family:"Times New Roman",serif}
+.slide-canvas img {width:100%;height:49.074%;object-fit:cover;display:block}
+.slide-canvas table {position:absolute;top:35.37%;left:6.146%;width:87.5%;height:28.89%;border-collapse:collapse;font:2.1875cqw Arial,sans-serif;color:#0f2343}
+.slide-canvas :is(th,td) {text-align:left;border-bottom:.1cqw solid #b5c7d3;padding:0}
+.slide-canvas th {color:#215d87}
+.slide-canvas tr>:first-child {width:34.28%}
+.slide-canvas tr>:nth-child(2) {width:25.71%}
+.deck-head,.deck-actions,.deck-step {display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.deck-head,.deck-step {justify-content:space-between}
+.deck-head {margin-bottom:24px}
+.deck-head h1 {font-size:30px}
+.deck-layout {display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,27%);gap:clamp(20px,3vw,44px)}
+.deck-step {margin:16px 0 24px}
+.deck-info {color:var(--soft-ink);font-size:14px}
+.deck-note {font-size:19px;max-width:60ch;line-height:1.45;margin-top:5px}
+.deck-side {min-width:0}
+.deck-side h2 {font-size:16px;margin-bottom:12px}
+.deck-side ol {list-style:none;padding:0;margin:0 0 16px}
+.deck-side li {border-bottom:1px solid var(--line)}
+.deck-side li button {display:flex;text-align:left;padding:13px 0;gap:14px;width:100%;font-size:15px;line-height:1.35;overflow-wrap:anywhere;background:none;color:var(--ink);border:none;cursor:pointer}
+.deck-side li span {font-variant-numeric:tabular-nums;color:var(--soft-ink)}
+.deck-side li [aria-current=true] {color:var(--accent);font-weight:650}
+.deck-side .deck-actions {gap:12px}
+.deck-next {border-top:1px solid var(--line);margin-top:24px;padding-top:18px}
+.deck-next strong {display:block;margin:4px 0 7px;overflow-wrap:anywhere}
+.deck-next p {margin-bottom:10px;font-size:15px}
+.deck-message {color:#9c3638;margin-bottom:14px}
+.deck-message:empty {display:none}
+.deck-confirm {margin-top:20px}
+.deck-confirm button {margin-top:12px}
+.deck-form label {display:grid;gap:5px}
+.deck-form textarea {min-height:90px;resize:vertical}
+.deck-form :is(input,textarea) {width:100%;max-width:100%;font:inherit}
+.deck-form button {text-align:left}
+.deck-form button small {display:block;color:var(--soft-ink);font-weight:400;margin-top:4px}
+.deck-form button.deck-choice {padding:10px 0;border-bottom:1px solid var(--line)}
+@media(max-width:960px){.deck-layout{grid-template-columns:1fr}.deck-note{font-size:17px}.deck-head h1{font-size:26px}}
+
+/* The shareable surface is a single 16:9 page, independent of the private panel. */
+.slide-canvas :is(.master-page,video,canvas){position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.slide-canvas video[hidden],#pitch-studio[hidden],.pitch-context [hidden]{display:none}
+.slide-canvas .slide-title{font-style:italic}
+.deck-layout>*{min-width:0}
+.deck-side li button{padding:9px 0;line-height:1.25}
+.deck-side li button:hover{color:var(--accent)}
+.deck-side li [aria-current=true]{box-shadow:inset 3px 0 var(--accent);padding-left:10px}
+.deck-side li [aria-current=true] span{color:inherit}
+.deck-step .deck-actions{gap:8px}
+.deck-head .button,.deck-step .button,.pitch-context .button{min-height:38px}
+.pitch-context:not(:empty){display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin:0 0 22px;padding:12px 0;border-block:1px solid var(--line);font-size:14px}
+.pitch-context select{font:inherit;border:none;background:transparent;color:var(--accent);max-width:100%;padding:4px 16px 4px 2px}
+.pitch-context strong{max-width:32ch;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.pitch-live{display:block;margin:14px 0;font-weight:600;color:var(--accent);text-decoration:none}
+#pitch-studio{position:fixed;z-index:30;top:0;bottom:0;right:0;background:#fff;color:var(--ink);width:min(472px,100%);box-sizing:border-box;overflow:auto;padding:30px;box-shadow:-16px 0 80px #0912261f;border-left:1px solid var(--line)}
+#pitch-studio>.deck-actions{justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:22px}
+#pitch-studio h2{font-size:22px;letter-spacing:-.6px;margin:0}
+.studio-content,.studio-content form,.studio-content label{display:grid;gap:14px;min-width:0}
+.studio-content label{font-weight:600;font-size:14px;gap:6px}
+.studio-content :is(select,input,textarea){box-sizing:border-box;font:400 16px/1.45 "IBM Plex Sans",Arial,sans-serif;color:var(--ink);width:100%;border-radius:8px;border:1px solid #cad0db;background:white;padding:10px;min-width:0}
+.studio-content :is(textarea,select){margin-top:-6px}
+.studio-content label textarea{margin-top:0}
+.studio-content textarea{min-height:86px;resize:vertical}
+.studio-content pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 monospace}
+.studio-content summary{cursor:pointer;font-size:14px;color:var(--accent)}
+.studio-content p{margin:0;overflow-wrap:anywhere}
+.studio-content .button{height:auto;white-space:normal;overflow-wrap:anywhere}
+.studio-tab{border:none;background:transparent;color:var(--soft-ink);padding:0 0 8px;font:inherit;cursor:pointer;border-bottom:2px solid transparent}
+.studio-tab[aria-pressed=true]{color:#143dd8;border-color:currentColor}
+.studio-facts{font-size:15px;line-height:1.54;color:var(--soft-ink)}
+#pitch-studio .deck-message{margin:18px 0 0}
+@media(max-width:680px){#pitch-studio{padding:22px}.deck-actions{gap:10px}.pitch-context strong{width:100%}.pitch-context select{width:100%}}
+.film-badge{font:600 12px/1.5 Arial;color:#1648c6;white-space:nowrap;margin-left:auto}
+.deck-step+.deck-actions{margin-bottom:18px}.film-shortcuts{gap:22px;margin-bottom:15px}
+.film-shortcuts button{font-size:14px;color:#1840bd}
+
+@media (prefers-reduced-motion:no-preference) {
+  @keyframes pitch-enter {
+    from {opacity:0;transform:translateY(5px)}
+    to {opacity:1;transform:translateY(0)}
+  }
+  #screen > .slide-canvas, .deck-layout .slide-canvas {
+    animation:pitch-enter 230ms cubic-bezier(.2,.7,.15,1) both
+  }
+}

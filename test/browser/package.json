@@ -1,0 +1,14 @@
+{
+  "name": "meet-bot-browser-tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node check.mjs && node sales-workspace.mjs && node slides.mjs && node calendar.mjs && node calendar-consent.mjs && node history.mjs && node prospect.mjs && node project-update.mjs && node delivery.mjs",
+    "test:extensions": "cd ../.. && node test/browser/local-cues.mjs && node test/browser/check.mjs && node test/browser/hosted-films.mjs",
+    "test:local": "cd ../.. && node test/browser/check.mjs --local-pitch && node test/browser/project-guides.mjs && node test/browser/manual-meetings.mjs",
+    "test:firefox": "node firefox-extension.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.64.1"
+  }
+}

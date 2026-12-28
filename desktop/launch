@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+desktop_dir=$(cd -- "$(dirname -- "$0")" && pwd)
+# XWayland supports window placement, KWin blur regions and always-on-top hints on Fedora KDE.
+if [[ -n "${DISPLAY:-}" && -z "${QT_QPA_PLATFORM:-}" ]]; then export QT_QPA_PLATFORM=xcb; fi
+if ! curl -fsS --max-time 1 http://127.0.0.1:4173/api/status >/dev/null 2>&1; then
+  state_dir="${XDG_STATE_HOME:-$HOME/.local/state}/meet-bot"
+  mkdir -p -- "$state_dir"
+  (cd -- "$desktop_dir/.." && exec nohup node --env-file-if-exists=.env src/server.ts) >>"$state_dir/service.log" 2>&1 </dev/null &
+fi
+export PYTHONDONTWRITEBYTECODE=1
+exec /usr/bin/python3 "$desktop_dir/island.py" "$@"

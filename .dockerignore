@@ -1,0 +1,16 @@
+**
+!package.json
+!package-lock.json
+!scripts/
+!scripts/build-extensions.mjs
+!extension/
+!extension/**
+!src/
+!src/**
+!web/
+!web/**
+!fixtures/
+!fixtures/**
+!connector/
+!connector/account.mjs
+!connector/film.mjs

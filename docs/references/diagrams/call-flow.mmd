@@ -1,0 +1,14 @@
+flowchart TD
+    A["Rep starts in Meet"] --> B["Capture tab audio and keep playback on"]
+    B --> C["Stream to speech-to-text"]
+    C --> D["Assemble stable turns"]
+    D --> E["Decide when to suggest"]
+    I["Typed question"] --> E
+    E --> F["Retrieve approved evidence"]
+    K["Agency knowledge catalog"] --> F
+    F --> G["Verify and format the suggestion"]
+    G --> H["Show a cited card or follow-up"]
+    D --> J["Draft an optional brief"]
+    J --> L["Rep reviews and approves"]
+    L --> M["Render and verify demo"]
+    M --> N["Open private preview"]

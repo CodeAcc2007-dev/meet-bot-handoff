@@ -1,0 +1,10 @@
+flowchart TD
+    A["Draft a brief from the call"] --> B["Rep reviews the brief"]
+    B --> C{"Supported and approved?"}
+    C -- "Needs changes" --> B
+    C -- "Approved" --> D["Save one job for this version"]
+    D --> E["Render with synthetic records"]
+    E --> F{"Do preview checks pass?"}
+    F -- "Yes" --> G["Show private preview link"]
+    F -- "No" --> H["Show failure and recovery"]
+    H --> B

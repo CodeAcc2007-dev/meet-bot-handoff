@@ -1,0 +1,88 @@
+// Exercise the shipped local mode without writing to the agency database.
+import assert from "node:assert/strict";
+import {once} from "node:events";
+import {chromium} from "playwright";
+import {Sales} from "../../src/sales.ts";
+import {createMeetBotServer} from "../../src/server.ts";
+import {installed} from "../../src/pitch.ts";
+const store=Sales.fromSnapshot();
+const origin="http://127.0.0.1:4174";
+process.env.MEET_BOT_LOCAL_TEST="1";
+const server=createMeetBotServer(undefined,store,origin).listen(4174,"127.0.0.1");
+await once(server,"listening");
+const browser=await chromium.launch({channel:"chromium"});
+const page=await browser.newPage({viewport:{width:1280,height:850},timezoneId:"Asia/Kolkata"});
+await page.clock.install({time:Date.parse("2026-12-20T14:00:00+05:30")});
+page.setDefaultTimeout(6500);
+const errors=[];page.on("pageerror",error=>errors.push(error.message));
+const dialog=page.getByRole("dialog");
+const button=(name,scope=page)=>scope.getByRole("button",{name,exact:true});
+const click=(name,scope=page)=>button(name,scope).click();
+const nav=name=>page.locator("#navigation").getByRole("link",{name,exact:true}).click();
+const field=name=>dialog.getByLabel(name,{exact:true});
+const shot=async name=>{
+  if(process.env.STUDIO_SCREENSHOT_DIR)await page.screenshot({path:process.env.STUDIO_SCREENSHOT_DIR+"/"+name+".png"});
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name);
+};
+const state=()=>store.dispatch("GET","/api/sales");
+try{
+  await page.goto(origin+"/#projects");
+  await button("New project").waitFor();
+  assert.doesNotMatch(await page.locator("body").innerText(),/rehears|sign in/i);
+  if(installed()){
+    await nav("Presentation");
+    await page.locator(".master-page").evaluate(img=>img.decode());
+    assert.equal(await page.locator(".deck-side li").count(),12);
+    await shot("master-direct");
+    const download=page.waitForEvent("download",{timeout:16000});
+    await page.getByRole("link",{name:"Download PowerPoint",exact:true}).click();
+    assert.equal(await (await download).failure(),null);
+    const audience=page.context().waitForEvent("page");
+    await click("Present ↗");const client=await audience;
+    await client.locator(".master-page").evaluate(img=>img.decode());
+    await page.bringToFront();await click("End presentation");await client.close();
+    assert.equal(state().meetings.length,0);
+    await nav("Projects");
+  }
+  await click("New project");await field("Project name").fill("Studio discovery");
+  await field("Company").fill("Example Co");await field("Stage").selectOption("Discovery");
+  await click("Create project");await button("Link meeting").waitFor();
+  const project=state().portfolio[0];
+  await click("Schedule meeting");assert.equal(await field("Project").inputValue(),project.id);
+  await field("Meeting title").fill("Client walkthrough");
+  await field("Date").fill("2026-12-24");await field("Start time").fill("15:15");
+  await field("End time").fill("14:30");await click("Save meeting");
+  await dialog.getByText(/end time after/).waitFor();
+  await field("End time").fill("16:00");
+  const meet="https://meet.google.com/abc-defg-hij";
+  await field("Google Meet link (optional)").fill(meet);await shot("schedule-form");
+  await click("Save meeting");await page.locator(".booked-call:visible").waitFor();
+  await page.reload();await page.locator(".booked-call:visible").waitFor();await shot("project-linked");
+  assert.equal(state().appointments[0].start,"2026-12-24T09:45:00.000Z");
+  assert.equal(state().meetings.length,0);
+  await nav("Meetings");
+  const join=page.getByRole("link",{name:"Join Meet ↗"});
+  assert.equal(await join.getAttribute("href"),meet);
+  await nav("Calendar");await page.locator(".month-grid").getByText("24",{exact:true}).click();
+  await shot("manual-calendar");await click("Edit meeting");
+  await field("Meeting title").fill("Edited meeting");await click("Save changes");
+  await page.locator(".schedule-row").getByText("Edited meeting").waitFor();
+  await click("Upcoming");await page.locator(".schedule-row").getByText("Edited meeting").waitFor();
+  await click("Month");await page.locator(".month-grid").getByText("26",{exact:true}).click();await click("Add meeting");
+  assert.equal(await field("Date").inputValue(),"2026-12-26");
+  await page.setViewportSize({width:390,height:850});await shot("schedule-mobile");
+  await click("Cancel",dialog);await click("List");await shot("manual-mobile");
+  await page.locator(".schedule-row").getByRole("link",{name:"Studio discovery"}).click();
+  await button("Delete project").waitFor();await shot("delete-mobile");
+  await click("Delete project");await click("Cancel",dialog);assert.equal(state().portfolio.length,1);
+  await click("Delete project");await click("Delete project",dialog);await button("New project").waitFor();
+  assert.equal(state().portfolio.length,0);assert.equal(state().appointments[0].projectId,null);
+  await click("New project");await field("Project name").fill("Follow up");await click("Create project");
+  await click("Link meeting");await click("Save link");await page.locator(".booked-call:visible").waitFor();
+  assert.equal(state().appointments[0].projectId,state().portfolio[0].id);
+  await page.goto(origin+"/#meetings");await click("Edit",page.locator(".booked-call:visible"));
+  await click("Remove meeting");await click("Remove from schedule");await dialog.waitFor({state:"hidden"});
+  assert.equal(state().appointments.length,0);assert.deepEqual(errors,[]);
+  console.log("PASS master preview, PPTX download, project and day scheduling, local times, persistence, removal, phone width");
+}catch(error){console.log(errors,(await page.locator("body").innerText()).slice(-440));await shot("manual-error");throw error;}
+finally{await browser.close();server.close();store.close();}

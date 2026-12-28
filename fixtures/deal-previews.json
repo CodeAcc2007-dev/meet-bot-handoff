@@ -1,0 +1,36 @@
+{
+  "website":{
+    "kind":"website","title":"Nila Studio",
+    "description":"We design houses and interiors around the light, rain and contours of the Western Ghats.",
+    "fields":["Project","Location","Preferred call"],
+    "steps":["Brief received","Studio handoff","Next step"],
+    "showcase":{
+      "theme":"architecture","headline":"Homes shaped by the monsoon.","action":"Plan a consultation",
+      "cases":[
+        {"name":"A hillside home","detail":"A stepped courtyard opens the house to valley views while deep verandas shelter the rooms from driving rain.",
+         "values":["New courtyard house","Lonavala","Thursday morning"],
+         "events":["Saved the hillside site brief.","Routed the brief to the residential architect.","Prepared a Thursday call invitation to discuss the site plan."]},
+        {"name":"An interior renovation","detail":"A circular roof light brings the changing afternoon sun into the centre of a shaded living room.",
+         "values":["Living room renovation","Pune","Friday afternoon"],
+         "events":["Saved the room and daylight requirements.","Assigned the enquiry to the interiors team.","Drafted a Friday invitation with a request for a floor plan."]}
+      ]
+    }
+  },
+  "automation":{
+    "kind":"automation","title":"Harbour Supply",
+    "description":"Compare an incoming supplier offer with the delivery cutoff. Late offers need a buyer’s decision.",
+    "fields":["Offer","Required by","Promised delivery","Quote"],
+    "steps":["Read sample inbox","Check delivery deadline","Route for review"],
+    "showcase":{
+      "theme":"technical","headline":"From quote to shortlist.","action":"Run automation",
+      "cases":[
+        {"name":"Palm Linen","detail":"A supplier has quoted for 80 bath towels for the next guest arrival.",
+         "values":["PL-208","18 June","17 June","₹24,000"],
+         "events":["Extracted PL-208 for 80 towels at ₹24,000.","17 June is one day before the cutoff.","Added PL-208 to the buyer’s shortlist."]},
+        {"name":"Delta Mills","detail":"A second supplier offers a lower price with a later delivery date.",
+         "values":["DM-416","18 June","20 June","₹21,600"],
+         "events":["Extracted DM-416 for 80 towels at ₹21,600.","20 June misses the cutoff by two days.","Held DM-416 for a buyer’s decision. No order placed."]}
+      ]
+    }
+  }
+}

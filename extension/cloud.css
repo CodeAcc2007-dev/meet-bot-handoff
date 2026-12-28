@@ -1,0 +1,31 @@
+main {width:min(100% - 24px,540px);margin:12px auto;padding:20px}
+header {font-size:14px}header span{color:#858b94}
+h1{margin:24px 0 6px;font-size:28px;letter-spacing:-.9px}
+p,a{font-size:14px;overflow-wrap:anywhere}
+#context {margin-bottom:18px}
+textarea {box-sizing:border-box;display:block;width:100%;resize:vertical;min-height:100px;border:1px solid #bdc5d0;background:#fff;border-radius:10px;color:inherit;padding:11px 13px;font-family:inherit;font-size:15px;line-height:1.45;box-shadow:0 1px 2px #0000000d}
+textarea:focus-visible {outline:3px solid #729bdf44;border-color:#5172ae;outline-offset:0}
+.hint {margin:10px 0 17px;font-size:13px}
+.buttons {display:flex;gap:10px;flex-wrap:wrap}
+button {width:auto;font-size:14px;margin:0;padding:10px 16px}
+#start {flex:1 1 auto}#copy {color:#283343;background:#eef1f5}
+#status {margin:16px 0 10px;color:#354667}
+#thread {font:12px/1.5 monospace;margin:0 0 10px}
+#plan { color: var(--accent); background: #eaf0ff; }
+#plan:hover:enabled, #copy:hover:enabled { background: #dce6fa; }
+summary { cursor: pointer; font-size: 13px; color: var(--accent); }
+details { margin-bottom: 18px; }
+progress { width: 100%; accent-color: var(--accent); }
+#site select,#site-query {width:100%;padding:10px;border-radius:8px;border:1px solid #bdc5d0;font:inherit;background:white;color:inherit}
+#site label {display:block;margin:12px 0 4px}
+#rehearse {margin-bottom:16px}
+#research:not(:empty){border-left:3px solid var(--accent);padding:6px 12px;margin-bottom:16px}
+@media (max-width:420px) {
+  .buttons {flex-direction:column}
+  .buttons button {width:100%}
+  #prompt {max-height:32vh}
+}
+#presenter {margin-top:16px;background:#f2f6ff;padding:14px;border-radius:12px;overflow-wrap:anywhere}
+#presenter summary {font-weight:650;font-size:15px}
+#presenter small {display:block;margin-top:10px}
+#presenter li {margin:6px 0}

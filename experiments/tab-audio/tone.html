@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Synthetic tab audio</title>
+  </head>
+  <body>
+    <h1>Synthetic tab audio</h1>
+    <button id="play">Play 440 Hz tone</button>
+    <button id="silence">Silence the tone</button>
+    <output id="tone-status" aria-live="polite">Silent</output>
+    <script>
+      let audio;
+      let level;
+      const status = document.querySelector("#tone-status");
+      document.querySelector("#play").addEventListener("click", async () => {
+        if (!audio) {
+          audio = new AudioContext();
+          level = audio.createGain();
+          level.gain.value = 0;
+          const tone = audio.createOscillator();
+          tone.frequency.value = 440;
+          tone.connect(level).connect(audio.destination);
+          tone.start();
+        }
+        await audio.resume();
+        level.gain.value = 0.08;
+        status.value = "Playing";
+      });
+      document.querySelector("#silence").addEventListener("click", () => {
+        if (level) level.gain.value = 0;
+        status.value = "Silent";
+      });
+    </script>
+  </body>
+</html>

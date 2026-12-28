@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fielding House · Repair request</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f7f4;color:#192f35;font:16px/1.5 system-ui,sans-serif}
+header,nav,footer{display:flex;align-items:center;gap:18px;flex-wrap:wrap}header{padding:22px 5vw;background:#122f36;color:white;justify-content:space-between}
+header strong{font:24px Georgia,serif}header strong:before{content:"";display:inline-block;width:16px;height:22px;border:2px solid #cfef9f;border-bottom:0;border-radius:14px 14px 0 0;margin-right:10px;vertical-align:bottom}
+button,select,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:none;background:none;padding:0;font-weight:600;font-size:14px}
+button:hover{text-decoration:underline;text-underline-offset:5px}button:focus-visible{outline:3px solid #288ae0;outline-offset:3px}
+main{width:min(1000px,90%);margin:7vh auto}h1{font:clamp(38px,5vw,64px)/1.08 Georgia,serif;letter-spacing:-.04em;margin:10px 0 36px}
+h2{font-size:20px;font-weight:550;margin:0 0 24px}p{margin:0 0 22px}small,label{font-weight:600;font-size:14px}small{color:#43645e}
+section{display:grid;grid-template-columns:1.25fr 1fr;gap:8%;border-top:1px solid #bbc9c5;padding-top:34px}
+input,textarea,select{width:100%;display:block;margin:6px 0 20px;border:1px solid #bcc9c7;background:white;border-radius:6px;padding:11px 14px}
+textarea{resize:vertical;min-height:94px}article button{background:#16564e;color:white;padding:13px 24px;border-radius:6px}
+aside{padding:26px 30px;background:#e6eeea;border-radius:6px;align-self:start}ol{padding:0 0 0 10px;list-style:none;margin:0}
+li{border-left:1px solid #a9bcb7;padding:0 0 24px 24px;position:relative;color:#61716f}
+li:last-child{border:none;padding-bottom:0}li:before{content:"";position:absolute;left:-6px;top:5px;width:9px;height:9px;border:1px solid #869c98;background:#e6eeea;border-radius:50%}
+li.done{color:#174c42}li.done:before{background:#17695a;border-color:#17695a;box-shadow:0 0 0 4px #cae4d8}
+li span{display:block;font-size:14px;margin-top:4px}footer{justify-content:space-between;color:#536663;font-size:14px;margin-top:42px;padding-top:20px;border-top:1px solid #bbc9c5}
+[hidden]{display:none!important}#diagram ol{margin:0 0 18px}#diagram li{color:inherit}#diagram{max-width:700px}
+@media(max-width:670px){section{grid-template-columns:1fr;gap:26px}main{margin-top:32px}header{gap:12px}h1{margin-bottom:22px}aside{padding:22px}}
+</style></head><body>
+<header><strong>Fielding House</strong><nav><button data-demo-architecture aria-expanded="false" aria-controls="diagram">How it works</button><button id="reset">Reset demo</button></nav></header>
+<main><small id="role">Resident services · Flat 3B</small>
+<div id="customer"><h1 id="heading">Report a repair</h1>
+<section><article>
+<div id="entry"><label>Where is the leak?<input id="room" maxlength="60" value="Kitchen, under the sink"></label>
+<label>What happened?<textarea id="notes" maxlength="240">Water is dripping from the supply pipe. I’ve turned off the tap and put a bucket underneath.</textarea></label></div>
+<div id="dispatch" hidden><h2 id="place"></h2><p id="description"></p>
+<label id="teamPicker">Plumbing team<select id="team"><option>Riverside Plumbing</option><option>Elm Street Repairs</option></select></label></div>
+<p id="message" role="alert" hidden>Please fill in both fields.</p>
+<button data-demo-action>Send repair request →</button></article>
+<aside aria-live="polite"><h2 id="ticket">Your request</h2><ol>
+<li><b>Received</b><span id="arrival">Waiting for submission</span></li>
+<li><b>Plumber assigned</b><span id="assignment">Awaiting dispatch</span></li>
+<li><b>SMS preview · Simulated</b><span id="sms">No notification yet</span></li>
+</ol></aside></section></div>
+<div data-demo-flow id="diagram" hidden><h1>Proposed architecture</h1>
+<ol><li><b>Resident portal</b><span id="inputState"></span></li>
+<li><b>Repair record</b><span id="recordState"></span></li>
+<li><b>Dispatch desk</b><span id="dispatchState"></span></li>
+<li><b>Resident status and simulated SMS</b><span id="outputState"></span></li></ol>
+<p>This demo keeps one ticket in memory. No message leaves the browser.</p></div>
+<footer><span>Fictional building and repair data</span><span id="progress">Resident view</span></footer></main>
+<script>
+const by=id=>document.getElementById(id);
+const primary=document.querySelector('[data-demo-action]'),toggle=document.querySelector('[data-demo-architecture]');
+let stage=0,diagram=false;
+function show(){
+ const team=by('team').value;
+ by('message').hidden=true;
+ by('customer').hidden=diagram;by('diagram').hidden=!diagram;
+ toggle.textContent=diagram?'Back to request':'How it works';
+ toggle.setAttribute('aria-expanded',String(diagram));
+ by('role').textContent=diagram?'System walkthrough':stage===1?'Dispatch desk · Flat 3B':'Resident services · Flat 3B';
+ by('progress').textContent=stage===1?'Dispatcher view':'Resident view';
+ by('heading').textContent=['Report a repair','Assign a plumber','Your plumber is assigned'][stage];
+ by('entry').hidden=stage>0;by('dispatch').hidden=stage===0;by('teamPicker').hidden=stage!==1;
+ by('place').textContent=by('room').value;by('description').textContent=by('notes').value;
+ primary.textContent=['Send repair request →','Assign and see resident view →','Start another request'][stage];
+ by('ticket').textContent=stage?'Repair FH-318':'Your request';
+ by('arrival').textContent=stage?'Flat 3B · Sent to the dispatch desk':'Waiting for submission';
+ by('assignment').textContent=stage===2?team:'Awaiting dispatch';
+ by('sms').textContent=stage===2?'Your repair FH-318 is with '+team+'. The team will contact you to arrange a visit.':'No notification yet';
+ document.querySelectorAll('aside li').forEach((item,i)=>item.classList.toggle('done',stage===2||i<stage));
+ by('inputState').textContent='Flat 3B · '+by('room').value;
+ by('recordState').textContent=stage?'FH-318 · '+(stage===1?'Received':'Assigned'):'Submitting creates ticket FH-318 with the location and notes.';
+ by('dispatchState').textContent=stage===2?team+' is responsible for FH-318.':'A dispatcher reviews the leak and selects a plumbing team.';
+ by('outputState').textContent=stage===2?by('sms').textContent:'Assigning the ticket updates the resident view and prepares a message.';
+}
+function reset(){stage=0;diagram=false;by('team').selectedIndex=0;for(const id of ['room','notes'])by(id).value=by(id).defaultValue;show()}
+by('reset').onclick=reset;
+toggle.onclick=()=>{diagram=!diagram;show()};
+primary.onclick=()=>{
+ if(stage===2)return reset();
+ if(!by('room').value.trim()||!by('notes').value.trim()){by('message').hidden=false;return}
+ stage++;show();
+};
+show();
+</script></body></html>

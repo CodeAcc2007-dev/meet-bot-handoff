@@ -1,0 +1,13 @@
+version,model,caption_name,side,synthetic_caption,transport,caption_to_visible_reply_ms,gpt_reply
+0.13.0,gpt-5.4-mini,You,agency,Shall we build a candidate portal?,http,9965,We build AI workflows around business processes; what hiring step should the portal handle first?
+0.13.0,gpt-5.4-mini,Maya,agency,Yes.,http,8956,"Yes — we can help, but I need the industry and hiring process details to see if there’s a fit."
+0.13.0,gpt-5.4-mini,Ravi,agency,We need a payroll app.,http,11234,"That’s a different need from the candidate portal; we build workflow tools, but I need a bit more detail on the payroll process."
+0.13.0,gpt-5.4-mini,Uma,client,Can you guarantee delivery by Friday?,http,10366,"I can’t guarantee Friday, but I can confirm what’s feasible and map the fastest path forward."
+0.13.0,gpt-5.4-mini,Lin,client,Have you compared supplier offers for resorts before?,http,7413,"Yes, for Opro Maldives we compared supplier offers against each resort’s needs and the team chose the supplier."
+0.13.0,gpt-5.4-mini,Noah,client,We need a dashboard to shortlist vendors.,http,8002,"Yes, we compared supplier offers for Opro Maldives and helped the team choose a shortlist."
+0.13.1,gpt-5.4-mini,You,agency,Shall we build a candidate portal?,http,9107,What workflow should the portal support for your candidates?
+0.13.1,gpt-5.4-mini,Maya,agency,Yes.,relay,2339,"What workflow should the portal support, and who will use it day to day?"
+0.13.1,gpt-5.4-mini,Ravi,agency,We need a payroll app.,relay,1968,"What payroll workflow do you need help with most: approvals, calculations, or reporting?"
+0.13.1,gpt-5.4-mini,Uma,client,Can you guarantee delivery by Friday?,relay,2091,I can’t guarantee Friday; what workflow and approval steps are involved?
+0.13.1,gpt-5.4-mini,Lin,client,Have you compared supplier offers for resorts before?,relay,2095,Yes—Opro Maldives compared supplier offers against each resort’s needs. What does your supplier-selection workflow look like?
+0.13.1,gpt-5.4-mini,Noah,client,We need a dashboard to shortlist vendors.,relay,2466,We compared supplier offers for Opro Maldives; is your dashboard meant to help with vendor selection or another workflow?

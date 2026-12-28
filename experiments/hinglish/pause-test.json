@@ -1,0 +1,567 @@
+{
+  "nova3-200": [
+    {
+      "rep": 1,
+      "turns": [
+        {
+          "channel": 1,
+          "ms": 1899,
+          "text": "एक ऐसा system"
+        },
+        {
+          "channel": 0,
+          "ms": 3559,
+          "text": "Have you built software for purchase approvals?"
+        },
+        {
+          "channel": 1,
+          "ms": 5679,
+          "text": "ताकि जो सभी supplier के location की तुलना कर सके."
+        },
+        {
+          "channel": 1,
+          "ms": 7986,
+          "text": "How did you build the RFQ app?"
+        },
+        {
+          "channel": 0,
+          "ms": 10378,
+          "text": "We can show you a related workflow. What should happen after the manager approves."
+        },
+        {
+          "channel": 1,
+          "ms": 11184,
+          "text": "इसमें delivery का खर्चा भी शामिल होना चाहिए."
+        },
+        {
+          "channel": 0,
+          "ms": 16573,
+          "text": "Send requests above 50000 rupees to finance for a second approval."
+        }
+      ]
+    },
+    {
+      "rep": 2,
+      "turns": [
+        {
+          "channel": 1,
+          "ms": 1971,
+          "text": "एक ऐसा system"
+        },
+        {
+          "channel": 0,
+          "ms": 3536,
+          "text": "Have you built software for purchase approvals?"
+        },
+        {
+          "channel": 1,
+          "ms": 5675,
+          "text": "ताकि जो सभी supplier के location की तुलना कर सके."
+        },
+        {
+          "channel": 1,
+          "ms": 7976,
+          "text": "How did you build the RFQ app?"
+        },
+        {
+          "channel": 0,
+          "ms": 10375,
+          "text": "We can show you a related workflow. What should happen after the manager approves."
+        },
+        {
+          "channel": 1,
+          "ms": 11174,
+          "text": "इसमें delivery का खर्चा भी शामिल होना चाहिए."
+        },
+        {
+          "channel": 0,
+          "ms": 16546,
+          "text": "Send requests above 50000 rupees to finance for a second approval."
+        }
+      ]
+    },
+    {
+      "rep": 3,
+      "turns": [
+        {
+          "channel": 1,
+          "ms": 1938,
+          "text": "एक ऐसा system"
+        },
+        {
+          "channel": 0,
+          "ms": 3516,
+          "text": "Have you built software for purchase approvals?"
+        },
+        {
+          "channel": 1,
+          "ms": 5622,
+          "text": "ताकि जो सभी supplier के location की तुलना कर सके."
+        },
+        {
+          "channel": 1,
+          "ms": 7951,
+          "text": "How did you build the RFQ app?"
+        },
+        {
+          "channel": 0,
+          "ms": 10350,
+          "text": "We can show you a related workflow. What should happen after the manager approves."
+        },
+        {
+          "channel": 1,
+          "ms": 11064,
+          "text": "इसमें delivery का खर्चा भी शामिल होना चाहिए."
+        },
+        {
+          "channel": 0,
+          "ms": 16450,
+          "text": "Send requests above 50000 rupees to finance for a second approval."
+        }
+      ]
+    },
+    {
+      "rep": 4,
+      "turns": [
+        {
+          "channel": 1,
+          "ms": 1980,
+          "text": "एक ऐसा system"
+        },
+        {
+          "channel": 0,
+          "ms": 3583,
+          "text": "Have you built software for purchase approvals?"
+        },
+        {
+          "channel": 1,
+          "ms": 5692,
+          "text": "ताकि जो सभी supplier के location की तुलना कर सके."
+        },
+        {
+          "channel": 1,
+          "ms": 7952,
+          "text": "How did you build the RFQ app?"
+        },
+        {
+          "channel": 0,
+          "ms": 10390,
+          "text": "We can show you a related workflow. What should happen after the manager approves."
+        },
+        {
+          "channel": 1,
+          "ms": 11191,
+          "text": "इसमें delivery का खर्चा भी शामिल होना चाहिए."
+        },
+        {
+          "channel": 0,
+          "ms": 16596,
+          "text": "Send requests above 50000 rupees to finance for a second approval."
+        }
+      ]
+    },
+    {
+      "rep": 5,
+      "turns": [
+        {
+          "channel": 1,
+          "ms": 1978,
+          "text": "एक ऐसा system"
+        },
+        {
+          "channel": 0,
+          "ms": 3580,
+          "text": "Have you built software for purchase approvals?"
+        },
+        {
+          "channel": 1,
+          "ms": 5676,
+          "text": "ताकि जो सभी supplier के location की तुलना कर सके."
+        },
+        {
+          "channel": 1,
+          "ms": 7982,
+          "text": "How did you build the RFQ app?"
+        },
+        {
+          "channel": 0,
+          "ms": 10333,
+          "text": "We can show you a related workflow. What should happen after the manager approves."
+        },
+        {
+          "channel": 1,
+          "ms": 11186,
+          "text": "इसमें delivery का खर्चा भी शामिल होना चाहिए."
+        },
+        {
+          "channel": 0,
+          "ms": 16581,
+          "text": "Send requests above 50000 rupees to finance for a second approval."
+        }
+      ]
+    }
+  ],
+  "nova3-250": [
+    {
+      "rep": 1,
+      "turns": [
+        {
+          "channel": 0,
+          "ms": 3610,
+          "text": "Have you built software for purchase approvals?"
+        },
+        {
+          "channel": 1,
+          "ms": 8005,
+          "text": "में एक ऐसा system है ताकि जो सभी supplier के location की तुलना कर सके. How did you build the RFQ app?"
+        },
+        {
+          "channel": 0,
+          "ms": 10405,
+          "text": "We can show you a related work flow what should happen after the manager approves."
+        },
+        {
+          "channel": 1,
+          "ms": 11306,
+          "text": "इसमें delivery का खर्चा भी शामिल होना चाहिए."
+        },
+        {
+          "channel": 0,
+          "ms": 16665,
+          "text": "Send requests above 50000 rupees to finance for a second approval."
+        }
+      ]
+    },
+    {
+      "rep": 2,
+      "turns": [
+        {
+          "channel": 0,
+          "ms": 3550,
+          "text": "Have you built software for purchase approvals?"
+        },
+        {
+          "channel": 1,
+          "ms": 7972,
+          "text": "में एक ऐसा system है ताकि जो सभी supplier के location की तुलना कर सके. How did you build the RFQ app?"
+        },
+        {
+          "channel": 0,
+          "ms": 10324,
+          "text": "We can show you a related work flow what should happen after the manager approves."
+        },
+        {
+          "channel": 1,
+          "ms": 11283,
+          "text": "इसमें delivery का खर्चा भी शामिल होना चाहिए."
+        },
+        {
+          "channel": 0,
+          "ms": 16681,
+          "text": "Send requests above 50000 rupees to finance for a second approval."
+        }
+      ]
+    },
+    {
+      "rep": 3,
+      "turns": [
+        {
+          "channel": 0,
+          "ms": 3548,
+          "text": "Have you built software for purchase approvals?"
+        },
+        {
+          "channel": 1,
+          "ms": 7948,
+          "text": "में एक ऐसा system है ताकि जो सभी supplier के location की तुलना कर सके. How did you build the RFQ app?"
+        },
+        {
+          "channel": 0,
+          "ms": 10419,
+          "text": "We can show you a related work flow what should happen after the manager approves."
+        },
+        {
+          "channel": 1,
+          "ms": 11248,
+          "text": "इसमें delivery का खर्चा भी शामिल होना चाहिए."
+        },
+        {
+          "channel": 0,
+          "ms": 16648,
+          "text": "Send requests above 50000 rupees to finance for a second approval."
+        }
+      ]
+    },
+    {
+      "rep": 4,
+      "turns": [
+        {
+          "channel": 0,
+          "ms": 3539,
+          "text": "Have you built software for purchase approvals?"
+        },
+        {
+          "channel": 1,
+          "ms": 7992,
+          "text": "में एक ऐसा system है ताकि जो सभी supplier के location की तुलना कर सके. How did you build the RFQ app?"
+        },
+        {
+          "channel": 0,
+          "ms": 10390,
+          "text": "We can show you a related work flow what should happen after the manager approves."
+        },
+        {
+          "channel": 1,
+          "ms": 11255,
+          "text": "इसमें delivery का खर्चा भी शामिल होना चाहिए."
+        },
+        {
+          "channel": 0,
+          "ms": 16643,
+          "text": "Send requests above 50000 rupees to finance for a second approval."
+        }
+      ]
+    },
+    {
+      "rep": 5,
+      "turns": [
+        {
+          "channel": 0,
+          "ms": 3579,
+          "text": "Have you built software for purchase approvals?"
+        },
+        {
+          "channel": 1,
+          "ms": 7984,
+          "text": "में एक ऐसा system है ताकि जो सभी supplier के location की तुलना कर सके. How did you build the RFQ app?"
+        },
+        {
+          "channel": 0,
+          "ms": 10381,
+          "text": "We can show you a related work flow what should happen after the manager approves."
+        },
+        {
+          "channel": 1,
+          "ms": 11217,
+          "text": "इसमें delivery का खर्चा भी शामिल होना चाहिए."
+        },
+        {
+          "channel": 0,
+          "ms": 16679,
+          "text": "Send requests above 50000 rupees to finance for a second approval."
+        }
+      ]
+    }
+  ],
+  "nova3-300": [
+    {
+      "rep": 1,
+      "turns": [
+        {
+          "channel": 0,
+          "ms": 3632,
+          "text": "Have you built software for purchase approvals?"
+        },
+        {
+          "channel": 1,
+          "ms": 8108,
+          "text": "में एक ऐसा system है ताकि जो सभी supplier के location की तुलना कर सके. How did you build the RFQ app?"
+        },
+        {
+          "channel": 0,
+          "ms": 10413,
+          "text": "We can show you a related workflow what should happen after the manager approves."
+        },
+        {
+          "channel": 1,
+          "ms": 11306,
+          "text": "इसमें delivery का खर्चा भी शामिल होना चाहिए."
+        },
+        {
+          "channel": 0,
+          "ms": 16620,
+          "text": "Send requests above 50000 rupees to finance for a second approval."
+        }
+      ]
+    },
+    {
+      "rep": 2,
+      "turns": [
+        {
+          "channel": 0,
+          "ms": 3682,
+          "text": "Have you built software for purchase approvals?"
+        },
+        {
+          "channel": 1,
+          "ms": 8031,
+          "text": "में एक ऐसा system है ताकि जो सभी supplier के location की तुलना कर सके. How did you build the RFQ app?"
+        },
+        {
+          "channel": 0,
+          "ms": 10488,
+          "text": "We can show you a related workflow what should happen after the manager approves."
+        },
+        {
+          "channel": 1,
+          "ms": 11289,
+          "text": "इसमें delivery का खर्चा भी शामिल होना चाहिए."
+        },
+        {
+          "channel": 0,
+          "ms": 16616,
+          "text": "Send requests above 50000 rupees to finance for a second approval."
+        }
+      ]
+    },
+    {
+      "rep": 3,
+      "turns": [
+        {
+          "channel": 0,
+          "ms": 3556,
+          "text": "Have you built software for purchase approvals?"
+        },
+        {
+          "channel": 1,
+          "ms": 7953,
+          "text": "में एक ऐसा system है ताकि जो सभी supplier के location की तुलना कर सके. How did you build the RFQ app?"
+        },
+        {
+          "channel": 0,
+          "ms": 10450,
+          "text": "We can show you a related workflow what should happen after the manager approves."
+        },
+        {
+          "channel": 1,
+          "ms": 11177,
+          "text": "इसमें delivery का खर्चा भी शामिल होना चाहिए."
+        },
+        {
+          "channel": 0,
+          "ms": 16580,
+          "text": "Send requests above 50000 rupees to finance for a second approval."
+        }
+      ]
+    },
+    {
+      "rep": 4,
+      "turns": [
+        {
+          "channel": 0,
+          "ms": 3681,
+          "text": "Have you built software for purchase approvals?"
+        },
+        {
+          "channel": 1,
+          "ms": 8088,
+          "text": "में एक ऐसा system है ताकि जो सभी supplier के location की तुलना कर सके. How did you build the RFQ app?"
+        },
+        {
+          "channel": 0,
+          "ms": 10489,
+          "text": "We can show you a related workflow what should happen after the manager approves."
+        },
+        {
+          "channel": 1,
+          "ms": 11274,
+          "text": "इसमें delivery का खर्चा भी शामिल होना चाहिए."
+        },
+        {
+          "channel": 0,
+          "ms": 16618,
+          "text": "Send requests above 50000 rupees to finance for a second approval."
+        }
+      ]
+    },
+    {
+      "rep": 5,
+      "turns": [
+        {
+          "channel": 0,
+          "ms": 3647,
+          "text": "Have you built software for purchase approvals?"
+        },
+        {
+          "channel": 1,
+          "ms": 8085,
+          "text": "में एक ऐसा system है ताकि जो सभी supplier के location की तुलना कर सके. How did you build the RFQ app?"
+        },
+        {
+          "channel": 0,
+          "ms": 10485,
+          "text": "We can show you a related workflow what should happen after the manager approves."
+        },
+        {
+          "channel": 1,
+          "ms": 11292,
+          "text": "इसमें delivery का खर्चा भी शामिल होना चाहिए."
+        },
+        {
+          "channel": 0,
+          "ms": 16632,
+          "text": "Send requests above 50000 rupees to finance for a second approval."
+        }
+      ]
+    }
+  ],
+  "nova3-350": [
+    {
+      "rep": 1,
+      "turns": [
+        {
+          "channel": 0,
+          "ms": 3661,
+          "text": "Have you built software for purchase approvals?"
+        },
+        {
+          "channel": 1,
+          "ms": 8010,
+          "text": "में एक ऐसा system है ताकि जो सभी supplier के location की तुलना कर सके. How did you build the RFQ app?"
+        },
+        {
+          "channel": 0,
+          "ms": 10443,
+          "text": "We can show you a related work workflow what should happen after the manager approves."
+        },
+        {
+          "channel": 1,
+          "ms": 11386,
+          "text": "इसमें delivery का खर्चा भी शामिल होना चाहिए."
+        },
+        {
+          "channel": 0,
+          "ms": 16770,
+          "text": "Send requests above 50000 rupees to finance for a second approval."
+        }
+      ]
+    }
+  ],
+  "nova3-current": [
+    {
+      "rep": 1,
+      "turns": [
+        {
+          "channel": 0,
+          "ms": 4017,
+          "text": "Have you built software for purchase approvals?"
+        },
+        {
+          "channel": 0,
+          "ms": 10897,
+          "text": "We can show you a related workflow. What should happen after the manager approves."
+        },
+        {
+          "channel": 1,
+          "ms": 11753,
+          "text": "में एक ऐसा system है ताकि जो सभी supplier के location की तुलना कर सके. How did you build the RFQ app? इसमें delivery का खर्चा भी शामिल होना चाहिए."
+        },
+        {
+          "channel": 0,
+          "ms": 17191,
+          "text": "Send requests above 50000 rupees to finance for a second approval."
+        }
+      ]
+    }
+  ]
+}

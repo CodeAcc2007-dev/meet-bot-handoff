@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Review for Codex Cloud · Meet Bot</title>
+<link rel="stylesheet" href="options.css">
+<link rel="stylesheet" href="cloud.css">
+<main>
+  <header><img src="audio-32.png" width="22" height="22" alt="">Meet Bot <span>/</span> Codex Cloud</header>
+  <h1>Review build prompt</h1>
+  <p id="context"></p>
+  <form>
+    <details id="site">
+      <summary>Website deal · optional research</summary>
+      <label for="site-mode">Research before planning</label>
+      <select id="site-mode">
+        <option value="">Conversation only</option>
+        <option value="existing">Review a public site</option>
+        <option value="new">Find design inspiration</option>
+      </select>
+      <label id="site-label" for="site-query" hidden></label>
+      <input id="site-query" maxlength="120" autocomplete="off" hidden>
+      <p class="hint">Plan with GPT sends only this domain or category to OpenAI web search. Public findings inform the draft. Check the source before approving.</p>
+    </details>
+    <button id="plan" type="button" disabled>Plan with GPT</button>
+    <p class="hint">Shares this call’s transcript with OpenAI. Uses an earlier project only for a client-requested comparison.</p>
+    <p id="scope" role="status"></p>
+    <p id="research"></p>
+    <button id="rehearse" type="button" hidden>Open rehearsal ↗</button>
+    <label for="prompt">Brief for Codex Cloud</label>
+    <textarea id="prompt" rows="11" required maxlength="5000" disabled spellcheck="true"></textarea>
+    <p class="hint">Check for client details and secrets. This starts a new cloud chat on the ChatGPT account signed in on this computer.</p>
+    <p id="notice"></p>
+    <details><summary>Build instructions sent with this brief</summary><p id="contract"></p></details>
+    <div class="buttons">
+      <button id="copy" type="button" disabled>Copy prompt</button>
+      <button id="start" disabled>Approve &amp; start in Cloud</button>
+    </div>
+  </form>
+  <p id="status" role="status">Checking the saved brief…</p>
+  <progress id="stage" aria-label="Build stage" hidden></progress>
+  <a id="preview" target="_blank" rel="noopener noreferrer" hidden>Open preview ↗</a>
+  <button type="button" id="revise" hidden>Revise MVP</button>
+  <details id="presenter" hidden>
+    <summary>How to present · Private</summary>
+    <small id="presenter-context"></small>
+    <p id="say"></p><ol id="steps"></ol><strong>Ask the client</strong><p id="ask"></p>
+  </details>
+  <p id="thread" hidden></p>
+  <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Open ChatGPT ↗</a>
+</main>
+<script src="workspace.js"></script>
+<script src="build-brief.js"></script><script src="cloud.js"></script>
+</html>

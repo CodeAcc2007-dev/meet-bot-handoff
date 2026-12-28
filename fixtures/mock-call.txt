@@ -1,0 +1,3 @@
+Prospect: Have you built software for purchase approvals?
+AlphaCode AI: We can show you a related workflow. What should happen after the manager approves?
+Prospect: Send requests above fifty thousand rupees to finance for a second approval.

@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Meet Bot audio probe",
+  "version": "0.1.0",
+  "description": "Checks local synthetic tab audio and capture cleanup.",
+  "minimum_chrome_version": "116",
+  "permissions": ["activeTab", "tabCapture", "offscreen"],
+  "action": {
+    "default_title": "Start or stop the local audio probe"
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}

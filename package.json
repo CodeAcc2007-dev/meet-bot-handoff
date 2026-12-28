@@ -1,0 +1,33 @@
+{
+  "name": "meet-bot",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "dev": "npm run build:local && node --env-file-if-exists=.env scripts/start-pitch.mjs --workspace",
+    "build:local": "MEET_BOT_LOCAL_TEST=1 npm run build:extensions",
+    "verify": "npm run check && npm test && npm run build:extensions && npm run build:local",
+    "pitch": "node --env-file-if-exists=.env scripts/start-pitch.mjs",
+    "start": "node --env-file-if-exists=.env src/start.ts",
+    "test": "node --test test/*.test.ts test/*.test.mjs",
+    "check": "tsc --noEmit",
+    "build:extensions": "node --env-file-if-exists=.env scripts/build-extensions.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "@types/ws": "8.18.2",
+    "esbuild": "^0.28.2",
+    "typescript": "5.9.3"
+  },
+  "dependencies": {
+    "@pdf-lib/fontkit": "1.1.1",
+    "@vercel/blob": "2.9.0",
+    "jszip": "3.10.1",
+    "mp4-muxer": "5.2.2",
+    "pdf-lib": "1.17.1",
+    "pptxgenjs": "4.0.1",
+    "ws": "8.23.2"
+  }
+}

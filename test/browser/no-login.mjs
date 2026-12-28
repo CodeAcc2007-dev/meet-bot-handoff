@@ -1,0 +1,54 @@
+import {chromium} from "playwright";
+import {once} from "node:events";
+import {createServer} from "node:net";
+import {createMeetBotServer} from "../../src/server.ts";
+import {Sales} from "../../src/sales.ts";
+import assert from "node:assert/strict";
+const stub=createServer().listen(0,"127.0.0.1");
+await once(stub,"listening");
+const port=stub.address().port;
+await new Promise(done=>stub.close(done));
+const origin="http://127.0.0.1:"+port;
+const store=new Sales(":memory:",undefined,()=>false);
+store.dispatch("POST","/api/sales/meetings",{id:"private",title:"Confidential"});
+const server=createMeetBotServer(undefined,store,origin).listen(port,"127.0.0.1");
+await once(server,"listening");
+const browser=await chromium.launch({channel:"chromium"});
+try{
+ const page=await browser.newPage();
+ page.setDefaultTimeout(6500);
+ page.on("pageerror",e=>console.log(e.message));
+ page.on("response",r=>{if(r.status()>=400&& !r.url().endsWith("auth/session"))console.log(r.status(),r.url())});
+ await page.goto(origin);
+ await page.getByText("Folio Museum",{exact:true}).first().waitFor();
+ assert.equal(await page.locator("#signin-form,input[type=password],#signout").count(),0);
+ assert.doesNotMatch(await page.locator("body").innerText(),/sign in|confidential/i);
+ const key=await page.evaluate(()=>localStorage.getItem("meet-bot-demo"));
+ const headers={"X-Meet-Bot-Demo":key};
+ const path=origin+"/api/sales";
+ for(const endpoint of ["/api/connection/openai","/api/pitch/master.pptx","/api/auth/ws-ticket","/api/sales/meetings/workshop-demo/deliveries"]){
+   const r=await page.request.get(origin+endpoint,{headers});assert.equal(r.status(),403,endpoint);
+ }
+ const planner=path+"/meetings/workshop-demo/mvp-plan";
+ assert.equal((await page.request.get(planner,{headers})).status(),405);
+ assert.equal((await page.request.post(planner,{headers,data:{approved:true}})).status(),503);
+ const r=await page.request.post(path+"/meetings",{headers,data:{id:"only-mine",title:"Browser test call",liveGPT:true}});
+ assert.equal(r.status(),200);assert.equal((await r.json()).liveGPT,false);
+ const other=await browser.newPage();
+ await other.goto(origin+"/#meetings");
+ await other.getByText("Workshop booking · Demo").first().waitFor();
+ assert.doesNotMatch(await other.locator("body").innerText(),/Browser test call|Confidential/);
+ assert.equal(store.dispatch("GET","/api/sales").meetings.length,1);
+ await page.goto(origin+"/#slides/workshop-demo");
+ await page.locator(".deck-side li").first().waitFor();
+ const original=await page.locator(".deck-side li").count();
+ await page.getByRole("button",{name:"Create slide",exact:true}).click();
+ await page.getByLabel("What should we show?").fill("Show Opro");
+ await page.getByRole("button",{name:"Use prepared slide"}).click();
+ const drawer=page.locator("#pitch-studio");
+ await drawer.getByRole("button",{name:"Preview",exact:true}).click();
+ await drawer.getByText(/^Insert after/).click();
+ await page.locator(".deck-side li").nth(original).waitFor();
+ await page.reload();await page.locator(".deck-side li").nth(original).waitFor();
+ console.log("PASS no login, isolated records, private API checks, editable demo and saved slide");
+} finally {await browser.close();server.close();store.close();}

@@ -1,0 +1,17 @@
+#!/usr/bin/python3
+"""Register this checkout's executable with the current desktop."""
+from pathlib import Path
+import os
+import shutil
+import subprocess
+
+appdir = Path(os.environ.get("XDG_DATA_HOME",Path.home()/".local/share"))/"applications"
+appdir.mkdir(parents=True, exist_ok=True)
+launcher = str(Path(__file__).resolve().with_name("launch"))
+escaped = launcher.replace("\\","\\\\").replace('"','\\"').replace("$","\\$").replace("`","\\`").replace("%","%%")
+(appdir/"alphacode-meet-bot.desktop").write_text(
+    '[Desktop Entry]\nType=Application\nName=Meet Bot\nComment=AlphaCode sales call companion\n'
+    f'Exec="{escaped}" %u\nIcon=audio-input-microphone\nTerminal=false\nCategories=Office;\nMimeType=x-scheme-handler/meetbot;\n')
+if shutil.which("update-desktop-database"):
+    subprocess.run(["update-desktop-database",str(appdir)],check=True)
+subprocess.run(["xdg-mime","default","alphacode-meet-bot.desktop","x-scheme-handler/meetbot"],check=True)

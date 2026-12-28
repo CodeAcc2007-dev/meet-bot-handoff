@@ -1,0 +1,6 @@
+scenario,save_roundtrip,advice_roundtrip,save_auth,save_read,transcript_write,advice_auth,claim_read,claim_write,reserve_read,reserve_write,openai,settle_read,settle_write,reply_read,reply_write
+1,1677,6804,32,40,1317,61,30,1268,37,1003,2017,25,1098,28,887
+2,1353,5936,31,33,1242,46,23,806,34,671,1756,38,1028,34,1309
+3,1638,5458,36,29,1249,29,28,885,32,656,1653,30,613,46,1202
+4,1622,5423,34,192,1185,50,27,1264,26,700,1360,35,620,28,1213
+5,1525,5632,27,46,1265,46,33,870,34,1140,1421,73,1078,28,815
